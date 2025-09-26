@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Клиентская часть</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .column {
+            width: 45%;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .number {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .waiting { background: #007bff; color: white; }  /* синие */
+        .serving { background: #28a745; color: white; } /* зелёные */
+    </style>
+</head>
+<body>
+<h1>Очередь</h1>
+
+<div class="container">
+    <!-- Синие -->
+    <div class="column">
+        <h2>Готовятся</h2>
+        <span th:each="num : ${waiting}" th:text="${num}" class="number waiting"></span>
+    </div>
+
+    <!-- Зелёные -->
+    <div class="column">
+        <h2>Готовы</h2>
+        <span th:each="num : ${serving}" th:text="${num}" class="number serving"></span>
+    </div>
+</div>
+
+</body>
+</html>

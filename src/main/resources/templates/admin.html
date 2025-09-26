@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Админ панель</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .column {
+            width: 45%;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .number {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        .waiting { background: #007bff; color: white; }  /* синие */
+        .serving { background: #28a745; color: white; } /* зелёные */
+    </style>
+</head>
+<body>
+<h1>Админ панель</h1>
+<p>Последний номер: <span th:text="${lastIssued}">0</span></p>
+
+<form action="/admin/next" method="post">
+    <button type="submit">Выдать следующий номер</button>
+</form>
+
+<form action="/admin/reset" method="post">
+    <button type="submit">Обновить очередь (сброс)</button>
+</form>
+
+<div class="container">
+    <!-- Синие -->
+    <div class="column">
+        <h2>Готовятся</h2>
+        <form th:each="num : ${waiting}" th:action="@{'/admin/move/' + ${num}}" method="post" style="display:inline;">
+            <button class="number waiting" type="submit" th:text="${num}"></button>
+        </form>
+    </div>
+
+    <!-- Зелёные -->
+    <div class="column">
+        <h2>Готовы</h2>
+        <form th:each="num : ${serving}" th:action="@{'/admin/remove/' + ${num}}" method="post" style="display:inline;">
+            <button class="number serving" type="submit" th:text="${num}"></button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
